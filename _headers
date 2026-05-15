@@ -1,0 +1,24 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# 确保 JS 和 CSS 正确缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 图片和资源缓存
+*.png
+  Cache-Control: public, max-age=86400
+
+*.jpg
+  Cache-Control: public, max-age=86400
+
+*.svg
+  Cache-Control: public, max-age=86400
+
+# index.html 不缓存
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
